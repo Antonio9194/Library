@@ -1,0 +1,34 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-center">
+    <h1><em>Lia's Library</em></h1>
+  </div>
+  <%= link_to "New Collection", new_collection_path, class: "btn btn-secondary mb-4" %>
+  <div class="row">
+    <% @collections.each do |collection| %>
+      <div class="col-md-4">
+        <div class="card mt-3 shadow-lg rounded-5 card-hover">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-center gap-5">
+              <p>
+                <strong>Genre: </strong><%= collection.name %>
+                <i class="bi <%= collection.genre_icon %>"></i>
+              </p>
+              <p>
+                <strong>Year: </strong><%= collection.year_created %>
+              </p>
+            </div>
+            <div class="d-flex justify-content-center mb-3">
+              <%= link_to "Books", collection_path(collection), class: "btn btn-outline-dark" %>
+            </div>
+            <div class="d-flex gap-2">
+              <%= link_to "Edit", edit_collection_path(collection), class:"btn btn-outline-dark w-100" %>
+              <%= link_to "Delete", collection_path(collection),
+                  class:"btn btn-outline-dark w-100",
+                  data: { turbo_method: :delete } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

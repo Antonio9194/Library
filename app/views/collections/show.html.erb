@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-center">
+    <h1><em><%= @collection.name %>'s Books</em></h1>
+  </div>
+  <p class="d-flex gap-2 mt-3">
+    <%= link_to "Add Book", new_collection_book_path(@collection), class: "btn btn-secondary w-100" %>
+    <%= link_to "To Library", root_path, class: "btn btn-outline-dark w-100" %>
+  </p>
+  <div class="row">
+    <% @collection.books.each do |book| %>
+      <div class="col-md-4">
+        <div class="card mt-3 shadow-lg rounded-5 card-hover">
+          <div class="card-body p-4">
+            <p>
+              <strong>Book's Name: </strong><%= book.name %>
+            </p>
+            <p>
+              <strong>Book's Author: </strong><%= book.author %>
+            </p>
+            <div class="d-flex justify-content-start gap-5">
+              <p>
+                <strong>Status: </strong><%= book.status.capitalize %>
+                <i class="bi <%= book.status_icon %> "></i>
+              </p>
+              <p>
+                <strong>Rating: </strong>
+                <span class="text-warning"><%= book.rating_stars %></span>
+              </p>
+            </div>
+            <div class="d-flex gap-2">
+              <%= link_to "Edit", edit_collection_book_path(@collection, book), class:"btn btn-outline-dark w-100" %>
+              <%= link_to "Delete", collection_book_path(@collection, book),
+                  class:"btn btn-outline-dark w-100",
+                  data: { turbo_method: :delete } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

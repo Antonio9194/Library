@@ -1,0 +1,8 @@
+<%= simple_form_for @collection do |f| %>
+  <%= f.input :name %>
+  <%= f.input :year_created %>
+  <p class="d-flex gap-2">
+    <%= f.button :submit, class:"btn btn-success w-100" %>
+    <%= link_to "To Library", root_path, class: "btn btn-primary w-100" %>
+  </p>
+<% end %>

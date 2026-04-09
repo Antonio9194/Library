@@ -1,0 +1,10 @@
+<%= simple_form_for [@collection, @book] do |f| %>
+  <%= f.input :name %>
+  <%= f.input :author %>
+  <%= f.input :status, collection: Book.statuses.keys.map { |s| [s.humanize, s] } %>
+  <%= f.input :rating %>
+  <p class="d-flex gap-2">
+    <%= f.button :submit, class: "btn btn-success w-100" %>
+    <%= link_to "Books", collection_path(@collection), class: "btn btn-primary w-100" %>
+  </p>
+<% end %>
